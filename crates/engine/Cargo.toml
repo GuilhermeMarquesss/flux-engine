@@ -1,0 +1,17 @@
+[package]
+name = "flux-engine"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+flux-storage = { path = "../storage" }
+tokio.workspace = true
+thiserror = "2"
+crc32fast = "1"
+rusqlite = { version = "0.44", features = ["bundled"] }
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+uuid = "1"

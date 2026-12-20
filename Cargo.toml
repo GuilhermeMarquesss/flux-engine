@@ -1,0 +1,9 @@
+[workspace]
+members = ["crates/storage", "crates/engine", "crates/server", "crates/cli"]
+resolver = "3"
+
+[workspace.dependencies]
+tokio = { version = "1", features = ["sync", "rt-multi-thread", "macros"] }
+serde = { version = "1", features = ["derive"] }
+tracing = "0.1"
+tempfile = "3"

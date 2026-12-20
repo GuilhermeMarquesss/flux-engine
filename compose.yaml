@@ -1,0 +1,16 @@
+services:
+  engine:
+    image: flux-engine:local
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - events:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 30s
+volumes:
+  events:
